@@ -9,6 +9,10 @@
   --surface-border: #2a2a2e;
   --text-secondary: #8a8a8e;
   --nav-bg: rgba(20, 20, 20, 0.85);
+  --card: #0f0f11;
+  --muted: #a1a1a7;
+  --link: #5aa9ff;
+  --link-hover: #8cc3ff;
 }
 
 @theme inline {
@@ -19,8 +23,17 @@
   --color-surface: var(--surface);
   --color-surface-border: var(--surface-border);
   --color-text-secondary: var(--text-secondary);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
 }
 
 /* Smooth scrolling */
@@ -49,4 +62,272 @@ html {
 .custom-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: #3f3f46 transparent;
+}
+
+/*
+ * Dotted "dither" texture used outside the hero (the hero keeps the live
+ * Paper Dithering shader). Pair .dither with one mask variant.
+ */
+.dither {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    rgba(52, 114, 180, 0.9) 0.9px,
+    transparent 1.5px
+  );
+  background-size: 6px 6px;
+}
+
+.dither-left {
+  -webkit-mask-image:
+    repeating-radial-gradient(circle at -8% 30%, #000 0 34px, rgba(0, 0, 0, 0.1) 76px, #000 120px),
+    radial-gradient(ellipse 55% 80% at 0% 30%, #000 20%, transparent 75%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    repeating-radial-gradient(circle at -8% 30%, #000 0 34px, rgba(0, 0, 0, 0.1) 76px, #000 120px),
+    radial-gradient(ellipse 55% 80% at 0% 30%, #000 20%, transparent 75%);
+  mask-composite: intersect;
+}
+
+.dither-right {
+  -webkit-mask-image:
+    repeating-radial-gradient(circle at 108% 40%, #000 0 34px, rgba(0, 0, 0, 0.1) 76px, #000 120px),
+    radial-gradient(ellipse 60% 95% at 100% 40%, #000 20%, transparent 75%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    repeating-radial-gradient(circle at 108% 40%, #000 0 34px, rgba(0, 0, 0, 0.1) 76px, #000 120px),
+    radial-gradient(ellipse 60% 95% at 100% 40%, #000 20%, transparent 75%);
+  mask-composite: intersect;
+}
+
+.dither-bottom {
+  -webkit-mask-image:
+    repeating-radial-gradient(circle at 50% 120%, #000 0 30px, rgba(0, 0, 0, 0.08) 70px, #000 110px),
+    radial-gradient(ellipse 70% 85% at 50% 105%, #000 18%, transparent 74%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    repeating-radial-gradient(circle at 50% 120%, #000 0 30px, rgba(0, 0, 0, 0.08) 70px, #000 110px),
+    radial-gradient(ellipse 70% 85% at 50% 105%, #000 18%, transparent 74%);
+  mask-composite: intersect;
+}
+
+.dither-center {
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 10%, transparent 75%);
+}
+
+.dither-edge-right {
+  -webkit-mask-image: radial-gradient(ellipse 40% 90% at 100% 50%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 40% 90% at 100% 50%, #000 10%, transparent 75%);
+}
+
+/* Footer wordmark filled with the same dot texture */
+.dot-text {
+  color: transparent;
+  background-image: radial-gradient(
+    circle,
+    rgba(59, 154, 255, 0.5) 1.1px,
+    transparent 1.6px
+  );
+  background-size: 6px 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/*
+ * Card surfaces.
+ * Cards sit slightly ABOVE the #141414 page (not below it), lit from the top:
+ * a lighter fill gradient plus a border gradient that is brightest on the top
+ * edge. Layered so Tailwind utilities can still override padding/radius.
+ */
+@layer components {
+  .surface {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(180deg, #1b1b1e 0%, #161618 100%) padding-box,
+      linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.13) 0%,
+          rgba(255, 255, 255, 0.06) 30%,
+          rgba(255, 255, 255, 0.04) 100%
+        )
+        border-box;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 24px 48px -28px rgba(0, 0, 0, 0.85);
+  }
+
+  /* Recommended plan: blue light from the top, blue-tinted edge. */
+  .surface-accent {
+    background:
+      radial-gradient(120% 70% at 50% 0%, rgba(1, 113, 229, 0.18), transparent 62%) padding-box,
+      linear-gradient(180deg, #181a20 0%, #141518 100%) padding-box,
+      linear-gradient(
+          180deg,
+          rgba(90, 169, 255, 0.6) 0%,
+          rgba(90, 169, 255, 0.2) 38%,
+          rgba(90, 169, 255, 0.1) 100%
+        )
+        border-box;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 30px 60px -30px rgba(1, 113, 229, 0.5);
+  }
+
+  /* Recessed area inside a card (article covers). */
+  .surface-well {
+    background: linear-gradient(180deg, #101012 0%, #0d0d0f 100%);
+  }
+
+  /*
+   * Cursor-tracked glow. The card sets --x/--y on this element only (no
+   * children, so no inherited-variable recalcs). ::before draws a ring on the
+   * border, ::after a faint wash on the fill. Sits under the card's content.
+   */
+  .spotlight {
+    --spot: 90 169 255;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+  .spotlight-neutral {
+    --spot: 255 255 255;
+  }
+  .spotlight::before,
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+  }
+  .spotlight::before {
+    inset: 0;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--x, 50%) var(--y, 0%),
+      rgb(var(--spot) / 0.6),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .spotlight-neutral::before {
+    background: radial-gradient(
+      240px circle at var(--x, 50%) var(--y, 0%),
+      rgb(var(--spot) / 0.3),
+      transparent 70%
+    );
+  }
+  .spotlight::after {
+    inset: 1px;
+    background: radial-gradient(
+      460px circle at var(--x, 50%) var(--y, 0%),
+      rgb(var(--spot) / 0.07),
+      transparent 60%
+    );
+  }
+  .spotlight-neutral::after {
+    background: radial-gradient(
+      420px circle at var(--x, 50%) var(--y, 0%),
+      rgb(var(--spot) / 0.035),
+      transparent 60%
+    );
+  }
+
+  /* One-time light sweep along the recommended card's border. */
+  .sheen {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    background: linear-gradient(
+        105deg,
+        transparent 38%,
+        rgba(160, 205, 255, 0.95) 50%,
+        transparent 62%
+      )
+      no-repeat;
+    background-size: 250% 100%;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+}
+
+/*
+ * Perpetual "ambient" motion runs as CSS keyframes so it stays on the
+ * compositor (off the main thread) and doesn't stutter while the hero
+ * shader or React is busy.
+ */
+
+@layer components {
+/* Hero status chips: slow float.
+ * will-change gives each chip its own GPU layer, so its text is rasterised
+ * once and moved as a texture instead of re-snapping to whole pixels on
+ * every frame (the "wobbling text" effect). */
+@keyframes chip-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+.float-chip {
+  animation: chip-float 6s cubic-bezier(0.37, 0, 0.63, 1) infinite; /* ease-in-out sine */
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Shield card: notifications slide toward the shield and dissolve.
+ * Same timing as before (6s loop, gone at 62%); the per-frame blur is
+ * replaced by a slight shrink, which is far cheaper to paint. */
+@keyframes notif-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px) scale(1);
+  }
+  10% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(calc(var(--reach) * 0.67)) scale(1);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: translateX(var(--reach)) scale(0.94);
+  }
+}
+.notif-card {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: notif-slide 6s cubic-bezier(0.45, 0, 0.55, 1) infinite backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-chip,
+  .notif-card {
+    animation: none;
+  }
+}
 }

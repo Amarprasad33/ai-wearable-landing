@@ -7,6 +7,7 @@ import {
   CoreRecovery,
   CoreTracking,
 } from "./Features-illustrations";
+import FeatureCardsExtra from "./FeatureCardsExtra";
 
 export default function FeatureSection() {
   return (
@@ -15,6 +16,9 @@ export default function FeatureSection() {
       id="features"
     >
       <div className="max-w-6xl mx-auto px-6">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-link text-center mb-4">
+          Features
+        </p>
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-center text-white mb-4 tracking-tight">
           Engineered for Peak Cognition
         </h2>
@@ -129,6 +133,9 @@ export default function FeatureSection() {
             </p>
           </motion.div>
         </div>
+
+        {/* Second row: new cards in the same style */}
+        <FeatureCardsExtra />
       </div>
     </section>
   );

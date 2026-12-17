@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,7 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Core - Protect Your Attention",
+  title: {
+    default: "Core - Protect Your Attention",
+    template: "%s · Core",
+  },
   description:
     "World's first AI-wearable built to protect your attention. Shield your flow state and achieve in hours what takes others days.",
 };
@@ -28,7 +33,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <Navbar />
+        <main className="min-h-screen overflow-x-clip bg-background">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

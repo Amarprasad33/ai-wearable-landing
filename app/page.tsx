@@ -1,24 +1,25 @@
-import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import FeatureSection from "./components/FeatureSection";
-import Footer from "./components/Footer";
+import HowItWorks from "./components/landing/HowItWorks";
+import RingSpotlight from "./components/landing/RingSpotlight";
+import DayWithCore from "./components/landing/DayWithCore";
+import PricingTeaser from "./components/landing/PricingTeaser";
+import Faq from "./components/landing/Faq";
+import FinalCta from "./components/landing/FinalCta";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
-      <div className="relative">
-        <div className="fixed w-full top-4 z-50">
-          <Navbar />
-        </div>
-        {/* Hero section */}
-        <HeroSection />
-      </div>
-      <div className="relative">
-        {/* Features section */}
+    <>
+      <HeroSection />
+      <HowItWorks />
+      <div className="relative border-t border-white/5">
         <FeatureSection />
       </div>
-      {/* Footer */}
-      <Footer />
-    </main>
+      <RingSpotlight />
+      <DayWithCore />
+      <PricingTeaser />
+      <Faq />
+      <FinalCta />
+    </>
   );
 }

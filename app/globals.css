@@ -9,6 +9,10 @@
   --surface-border: #2a2a2e;
   --text-secondary: #8a8a8e;
   --nav-bg: rgba(20, 20, 20, 0.85);
+  --card: #0f0f11;
+  --muted: #a1a1a7;
+  --link: #5aa9ff;
+  --link-hover: #8cc3ff;
 }
 
 @theme inline {
@@ -19,8 +23,17 @@
   --color-surface: var(--surface);
   --color-surface-border: var(--surface-border);
   --color-text-secondary: var(--text-secondary);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
 }
 
 /* Smooth scrolling */
@@ -49,4 +62,76 @@ html {
 .custom-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: #3f3f46 transparent;
+}
+
+/*
+ * Dotted "dither" texture used outside the hero (the hero keeps the live
+ * Paper Dithering shader). Pair .dither with one mask variant.
+ */
+.dither {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    rgba(52, 114, 180, 0.9) 0.9px,
+    transparent 1.5px
+  );
+  background-size: 6px 6px;
+}
+
+.dither-left {
+  -webkit-mask-image:
+    repeating-radial-gradient(circle at -8% 30%, #000 0 34px, rgba(0, 0, 0, 0.1) 76px, #000 120px),
+    radial-gradient(ellipse 55% 80% at 0% 30%, #000 20%, transparent 75%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    repeating-radial-gradient(circle at -8% 30%, #000 0 34px, rgba(0, 0, 0, 0.1) 76px, #000 120px),
+    radial-gradient(ellipse 55% 80% at 0% 30%, #000 20%, transparent 75%);
+  mask-composite: intersect;
+}
+
+.dither-right {
+  -webkit-mask-image:
+    repeating-radial-gradient(circle at 108% 40%, #000 0 34px, rgba(0, 0, 0, 0.1) 76px, #000 120px),
+    radial-gradient(ellipse 60% 95% at 100% 40%, #000 20%, transparent 75%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    repeating-radial-gradient(circle at 108% 40%, #000 0 34px, rgba(0, 0, 0, 0.1) 76px, #000 120px),
+    radial-gradient(ellipse 60% 95% at 100% 40%, #000 20%, transparent 75%);
+  mask-composite: intersect;
+}
+
+.dither-bottom {
+  -webkit-mask-image:
+    repeating-radial-gradient(circle at 50% 120%, #000 0 30px, rgba(0, 0, 0, 0.08) 70px, #000 110px),
+    radial-gradient(ellipse 70% 85% at 50% 105%, #000 18%, transparent 74%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    repeating-radial-gradient(circle at 50% 120%, #000 0 30px, rgba(0, 0, 0, 0.08) 70px, #000 110px),
+    radial-gradient(ellipse 70% 85% at 50% 105%, #000 18%, transparent 74%);
+  mask-composite: intersect;
+}
+
+.dither-center {
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 10%, transparent 75%);
+}
+
+.dither-edge-right {
+  -webkit-mask-image: radial-gradient(ellipse 40% 90% at 100% 50%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 40% 90% at 100% 50%, #000 10%, transparent 75%);
+}
+
+/* Footer wordmark filled with the same dot texture */
+.dot-text {
+  color: transparent;
+  background-image: radial-gradient(
+    circle,
+    rgba(59, 154, 255, 0.5) 1.1px,
+    transparent 1.6px
+  );
+  background-size: 6px 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
 }

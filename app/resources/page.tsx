@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { BatteryMedium, Lock, Play } from "lucide-react";
 import Reveal from "../components/Reveal";
 import NewsletterForm from "../components/NewsletterForm";
+import SpotlightCard from "../components/SpotlightCard";
 import {
   ArrowLink,
   Container,
@@ -24,7 +25,12 @@ export const metadata: Metadata = {
 const topics = ["All", "Science", "Guides", "Field notes", "Product updates"];
 
 const coverBase =
-  "relative flex aspect-video items-center justify-center overflow-hidden border-b border-white/5 bg-[#101114]";
+  "surface-well relative aspect-video overflow-hidden border-b border-white/[0.06]";
+
+// Hover: the art zooms inside its well; the card itself stays put (no lift
+// under the cursor, so no hover flicker at the edges).
+const coverArt =
+  "absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover/spot:scale-[1.04]";
 
 const calendarCells = [
   0, 0, 2, 0, 1, 0, 0,
@@ -96,10 +102,10 @@ const articles: { meta: string; title: string; body: string; cover: ReactNode }[
   },
   {
     meta: "Product updates · 2 min read",
-    title: "What's new in Core [X.X]",
-    body: "[Two or three headline changes from the latest firmware and app release.]",
+    title: "What's new in Core 1.2",
+    body: "Smarter break nudges, a calmer weekly report and a faster first sync.",
     cover: (
-      <span className="font-mono text-[64px] tracking-[-0.04em] text-white">v[X.X]</span>
+      <span className="font-mono text-[64px] tracking-[-0.04em] text-white">v1.2</span>
     ),
   },
   {
@@ -138,10 +144,6 @@ const help: { title: string; body: string; icon: ReactNode }[] = [
   },
 ];
 
-const postCard = cn(
-  cardClass,
-  "group flex flex-col overflow-hidden transition-[border-color,transform] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:-translate-y-0.5 hover:border-white/[0.14]",
-);
 
 export default function ResourcesPage() {
   return (
@@ -182,8 +184,13 @@ export default function ResourcesPage() {
       <section className="pb-12">
         <Container>
           <Reveal>
-            <Link href="#" className={cn(postCard, "flex-row flex-wrap rounded-3xl")}>
-              <div className="relative flex min-h-[340px] flex-[1_1_520px] items-center justify-center overflow-hidden border-white/5 bg-[#101114] md:border-r">
+            <SpotlightCard
+              href="#"
+              tone="neutral"
+              className="flex flex-row flex-wrap overflow-hidden rounded-3xl"
+            >
+              <div className="surface-well relative min-h-[340px] flex-[1_1_520px] overflow-hidden border-white/[0.06] md:border-r">
+                <div className={coverArt}>
                 <div className="dither dither-center" aria-hidden="true" />
                 <svg viewBox="0 0 520 200" preserveAspectRatio="none" className="relative h-[200px] w-full" aria-hidden="true">
                   <path
@@ -195,6 +202,7 @@ export default function ResourcesPage() {
                     style={{ filter: "drop-shadow(0 0 8px rgba(59,154,255,0.6))" }}
                   />
                 </svg>
+                </div>
               </div>
               <div className="flex flex-[1_1_380px] flex-col justify-center gap-4 p-8 md:p-10">
                 <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-text-secondary">
@@ -210,12 +218,12 @@ export default function ResourcesPage() {
                 </p>
                 <span className="inline-flex items-center gap-2 text-[15px] font-medium text-link">
                   Read article
-                  <svg viewBox="0 0 24 24" className="size-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="size-4 transition-transform duration-200 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover/spot:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
                 </span>
               </div>
-            </Link>
+            </SpotlightCard>
           </Reveal>
         </Container>
       </section>
@@ -224,10 +232,14 @@ export default function ResourcesPage() {
       <section id="articles" className="scroll-mt-24 pb-24 md:pb-28">
         <Container className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {articles.map((a, i) => (
-            <Reveal key={a.title} delay={0.05 * (i % 3)}>
-              <Link href="#" className={cn(postCard, "h-full")}>
+            <Reveal key={a.title} delay={0.06 * (i % 3)} className="h-full">
+              <SpotlightCard
+                href="#"
+                tone="neutral"
+                className="flex h-full flex-col overflow-hidden rounded-[20px]"
+              >
                 <div className={coverBase} aria-hidden="true">
-                  {a.cover}
+                  <div className={coverArt}>{a.cover}</div>
                 </div>
                 <div className="flex flex-col gap-2.5 px-6 pb-[26px] pt-[22px]">
                   <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-text-secondary">
@@ -238,7 +250,7 @@ export default function ResourcesPage() {
                   </h3>
                   <p className={bodyClass}>{a.body}</p>
                 </div>
-              </Link>
+              </SpotlightCard>
             </Reveal>
           ))}
         </Container>
@@ -256,22 +268,20 @@ export default function ResourcesPage() {
           </Reveal>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {help.map((h, i) => (
-              <Reveal key={h.title} delay={0.05 * i}>
-                <Link
+              <Reveal key={h.title} delay={0.06 * i} className="h-full">
+                <SpotlightCard
                   href="#"
-                  className={cn(
-                    cardClass,
-                    "flex h-full items-center gap-4 bg-[#141416] p-[22px] transition-colors hover:border-white/[0.14]",
-                  )}
+                  tone="neutral"
+                  className="flex h-full items-center gap-4 rounded-[20px] p-[22px]"
                 >
-                  <span className="flex size-11 flex-none items-center justify-center rounded-xl border border-[#1368c0] bg-[#0c2845] text-[#8fc4ff]" aria-hidden="true">
+                  <span className="flex size-11 flex-none items-center justify-center rounded-xl border border-[#1368c0] bg-[#0c2845] text-[#8fc4ff] transition-colors duration-200 group-hover/spot:border-[#3b8de6] group-hover/spot:bg-[#0f3360]" aria-hidden="true">
                     {h.icon}
                   </span>
                   <span className="flex flex-col">
                     <span className="text-[15px] font-semibold text-white">{h.title}</span>
                     <span className="text-[13.5px] text-[#9a9aa0]">{h.body}</span>
                   </span>
-                </Link>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>

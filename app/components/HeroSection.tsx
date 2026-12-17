@@ -44,19 +44,6 @@ function LiveDot() {
 }
 
 export default function HeroSection() {
-  const reduce = useReducedMotion();
-  const float = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          animate: { y: [0, -6, 0] },
-          transition: {
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut" as const,
-            delay,
-          },
-        };
 
   return (
     <section className="relative flex w-full justify-center overflow-hidden pb-28 pt-40 lg:pb-[120px] lg:pt-[172px]">
@@ -140,11 +127,11 @@ export default function HeroSection() {
             transition={{ duration: 0.3, delay: 0.7 }}
             className="flex flex-wrap items-center gap-x-[18px] gap-y-2 font-mono text-xs tracking-[0.02em] text-text-secondary"
           >
-            <span>Ships [Month 2027]</span>
+            <span>Ships March 2027</span>
             <span aria-hidden="true" className="size-[3px] rounded-full bg-[#48484e]" />
             <span>Free sizing kit</span>
             <span aria-hidden="true" className="size-[3px] rounded-full bg-[#48484e]" />
-            <span>[30]-day returns</span>
+            <span>30-day returns</span>
           </motion.div>
         </div>
 
@@ -171,11 +158,8 @@ export default function HeroSection() {
               className="absolute left-[8.33%] top-[8.33%] h-[83.33%] w-[83.33%] rounded-[20px] object-cover shadow-[0_30px_60px_-24px_rgba(0,0,0,0.75)]"
             />
 
-            {/* Floating status chips */}
-            <motion.div
-              {...float(0)}
-              className="absolute left-2 top-[12%] flex items-center gap-3 rounded-[14px] border border-white/[0.09] bg-[rgba(15,15,17,0.86)] py-3 pl-3.5 pr-4 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.85)] backdrop-blur-[10px] sm:-left-7"
-            >
+            {/* Floating status chips: CSS float on their own layer (see .float-chip) */}
+            <div className="float-chip absolute left-2 top-[12%] flex items-center gap-3 rounded-[14px] border border-white/[0.09] bg-[rgba(16,16,18,0.94)] py-3 pl-3.5 pr-4 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.85)] sm:-left-7">
               <LiveDot />
               <span className="flex flex-col gap-0.5">
                 <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#9a9aa0]">
@@ -185,12 +169,9 @@ export default function HeroSection() {
                   <FocusClock />
                 </span>
               </span>
-            </motion.div>
+            </div>
 
-            <motion.div
-              {...float(3)}
-              className="absolute bottom-[10%] right-2 flex items-center gap-3 rounded-[14px] border border-white/[0.09] bg-[rgba(15,15,17,0.86)] py-3 pl-3 pr-4 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.85)] backdrop-blur-[10px] sm:-right-6"
-            >
+            <div className="float-chip absolute bottom-[10%] right-2 flex items-center gap-3 rounded-[14px] border border-white/[0.09] bg-[rgba(16,16,18,0.94)] py-3 pl-3 pr-4 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.85)] [animation-delay:-3s] sm:-right-6">
               <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] border border-[#1368c0] bg-[#0c2845]">
                 <Shield className="size-[18px] text-link" strokeWidth={1.8} />
               </span>
@@ -200,7 +181,7 @@ export default function HeroSection() {
                   14 notifications held
                 </span>
               </span>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

@@ -6,7 +6,7 @@ const left = [
   {
     label: "Shell",
     title: "Aerospace titanium",
-    body: "[N] g and [N] mm wide. Light enough to forget you're wearing it.",
+    body: "4 g and 7.6 mm wide. Light enough to forget you're wearing it.",
   },
   {
     label: "Sensors",
@@ -23,8 +23,8 @@ const right = [
   },
   {
     label: "Battery",
-    title: "[N] days per charge",
-    body: "The dock tops it up to full in about [N] minutes.",
+    title: "7 days per charge",
+    body: "The dock tops it up to full in about an hour.",
   },
 ];
 

@@ -56,7 +56,7 @@ const groups: Group[] = [
     title: "Hardware and support",
     rows: [
       ["Free sizing kit", true, true, true],
-      ["Warranty", "[2] years", "[2] years", "[3] years"],
+      ["Warranty", "2 years", "2 years", "3 years"],
       ["Support", "Email", "Priority", "Dedicated manager"],
     ],
   },
@@ -74,12 +74,12 @@ const guarantees: { title: string; body: string; icon: ReactNode }[] = [
     ),
   },
   {
-    title: "[30]-day returns",
+    title: "30-day returns",
     body: "Not for you? Send it back for a full refund.",
     icon: <RotateCcw className="size-[22px]" strokeWidth={1.7} aria-hidden="true" />,
   },
   {
-    title: "[2]-year warranty",
+    title: "2-year warranty",
     body: "Covers the ring, the dock and the battery.",
     icon: <Shield className="size-[22px]" strokeWidth={1.7} aria-hidden="true" />,
   },
@@ -91,7 +91,7 @@ const faqs = [
     a: "Yes. Cancel in the app and Pro stays active until the end of your billing period. Your ring keeps every Core feature.",
   },
   {
-    q: "Are the first [3] months of Pro free?",
+    q: "Are the first 3 months of Pro free?",
     a: "Yes. Every Core + Pro order includes them. We'll remind you a week before your first charge.",
   },
   {
@@ -174,16 +174,14 @@ export default function PricingPage() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.1} className="w-full">
-            <PricingPlans />
-          </Reveal>
+          <PricingPlans />
 
           <Reveal
             delay={0.15}
-            className="mt-4 grid w-full grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-[#222226] bg-[#222226] md:grid-cols-3"
+            className="mt-4 grid w-full grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-white/[0.08] bg-white/[0.07] md:grid-cols-3"
           >
             {guarantees.map((g) => (
-              <div key={g.title} className="flex items-start gap-3.5 bg-[#121214] p-6">
+              <div key={g.title} className="flex items-start gap-3.5 bg-[#18181a] p-6">
                 <span className="flex-none text-link">{g.icon}</span>
                 <div className="flex flex-col gap-0.5">
                   <span className="text-[15px] font-semibold text-white">{g.title}</span>
@@ -244,8 +242,8 @@ export default function PricingPage() {
                 Ready when you are
               </h2>
               <p className={cn(bodyClass, "text-base")}>
-                Reserve your ring today. It ships in [Month 2027], and Pro
-                billing starts [3] months after it arrives.
+                Reserve your ring today. It ships in March 2027, and Pro
+                billing starts 3 months after it arrives.
               </p>
             </div>
             <ButtonLink href="/preorder">Claim your Core</ButtonLink>

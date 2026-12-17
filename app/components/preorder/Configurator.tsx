@@ -34,8 +34,9 @@ type Size = number | "kit";
 type Plan = "core" | "pro";
 
 const option =
-  "flex min-h-12 items-center gap-3 rounded-xl border px-3.5 text-left text-[14.5px] font-medium transition-[border-color,background-color,box-shadow] duration-150";
-const optionIdle = "border-surface-border bg-[#121214] text-foreground hover:border-[#3a3a40]";
+  "flex min-h-12 items-center gap-3 rounded-xl border px-3.5 text-left text-[14.5px] font-medium transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98]";
+const optionIdle =
+  "border-white/10 bg-white/[0.03] text-foreground hover:border-white/20 hover:bg-white/[0.05]";
 const optionOn =
   "border-accent-blue-light bg-[#0f1724] text-white shadow-[inset_0_0_0_1px_#3b9aff]";
 
@@ -117,7 +118,7 @@ export default function Configurator() {
             Claim your Core
           </h1>
           <p className="text-base leading-relaxed text-muted">
-            Rings ship in [Month 2027], in the order they were placed. You can
+            Rings ship in March 2027, in the order they were placed. You can
             change your finish or size until then.
           </p>
         </div>
@@ -224,11 +225,11 @@ export default function Configurator() {
               <span className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-white">
                 Core + Pro
                 <span className="font-mono text-[10.5px] tracking-[0.08em] text-[#8fc4ff]">
-                  [3] MONTHS FREE
+                  3 MONTHS FREE
                 </span>
               </span>
               <span className="text-[13.5px] font-normal text-[#9a9aa0]">
-                AI coach, recovery reports, desktop shield. Then $[XX]/mo.
+                AI coach, recovery reports, desktop shield. Then $8/mo.
               </span>
             </button>
           </div>
@@ -241,10 +242,10 @@ export default function Configurator() {
             <span className="text-zinc-300">
               Core ring · {finish.name} · {sizeLabel}
             </span>
-            <span className="font-mono text-white">$[XXX]</span>
+            <span className="font-mono text-white">$299</span>
           </div>
           <AnimatePresence initial={false}>
-            {isPro ? row("pro", "Core Pro · first [3] months", "Included", true) : null}
+            {isPro ? row("pro", "Core Pro · first 3 months", "Included", true) : null}
             {isKit ? row("kit", "Sizing kit", "Free", true) : null}
           </AnimatePresence>
           <div className="flex justify-between gap-4 text-[14.5px]">
@@ -254,7 +255,7 @@ export default function Configurator() {
           <div aria-hidden="true" className="my-1 h-px bg-[#26262a]" />
           <div className="flex items-baseline justify-between gap-4">
             <span className="text-[15px] font-semibold text-white">Due today</span>
-            <span className="font-mono text-[22px] text-white">$[XXX]</span>
+            <span className="font-mono text-[22px] text-white">$299</span>
           </div>
           <AnimatePresence initial={false}>
             {isPro ? (
@@ -266,7 +267,7 @@ export default function Configurator() {
                 transition={{ duration: 0.2 }}
                 className="overflow-hidden text-[13px] text-[#9a9aa0]"
               >
-                Then $[XX]/mo for Pro, starting [3] months after your ring
+                Then $8/mo for Pro, starting 3 months after your ring
                 arrives. Cancel anytime.
               </motion.p>
             ) : null}
@@ -286,9 +287,9 @@ export default function Configurator() {
             </button>
           )}
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 font-mono text-[11.5px] text-text-secondary">
-            <span>[30]-day returns</span>
+            <span>30-day returns</span>
             <span aria-hidden="true">·</span>
-            <span>[2]-year warranty</span>
+            <span>2-year warranty</span>
             <span aria-hidden="true">·</span>
             <span>Secure checkout</span>
           </div>

@@ -45,8 +45,8 @@ export const ledeClass = "text-[17px] leading-relaxed text-muted text-pretty";
 
 export const bodyClass = "text-[15px] leading-relaxed text-muted text-pretty";
 
-export const cardClass =
-  "rounded-[20px] border border-white/[0.06] bg-card shadow-[inset_0_1px_0_rgba(255,255,255,0.035)]";
+/** Raised card surface (see .surface in globals.css). */
+export const cardClass = "surface rounded-[20px]";
 
 const buttonBase =
   "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-[18px] text-[15px] font-medium transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue-light";
@@ -54,8 +54,9 @@ const buttonBase =
 export const buttonVariants = {
   primary:
     "text-white bg-[linear-gradient(180deg,#0171E5,#0160C8)] shadow-[inset_0_1px_0_rgba(236,244,254,0.35),0_8px_24px_-10px_rgba(1,113,229,0.8)] hover:shadow-[inset_0_1px_0_rgba(236,244,254,0.45),0_10px_30px_-8px_rgba(1,113,229,0.95)]",
+  // Translucent so it reads one step above whatever it sits on (page or card).
   ghost:
-    "text-foreground bg-surface border border-surface-border hover:text-white hover:bg-[#232326] hover:border-[#3a3a40]",
+    "text-foreground bg-white/[0.045] border border-white/10 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.16]",
 } as const;
 
 type ButtonLinkProps = ComponentProps<typeof Link> & {

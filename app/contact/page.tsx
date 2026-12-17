@@ -21,19 +21,19 @@ const channels: {
   {
     title: "Support",
     body: "Orders, sizing and anything not working",
-    link: { label: "[support@yourdomain.com]", href: "#" },
+    link: { label: "Email support", href: "mailto:support@example.com" },
     icon: <Headphones className="size-[18px]" strokeWidth={1.8} />,
   },
   {
     title: "Sales and teams",
-    body: "Core for [10] or more people",
-    link: { label: "[sales@yourdomain.com]", href: "#" },
+    body: "Core for 10 or more people",
+    link: { label: "Email sales", href: "mailto:sales@example.com" },
     icon: <Users className="size-[18px]" strokeWidth={1.8} />,
   },
   {
     title: "Press",
     body: "Interviews, review units and brand assets",
-    link: { label: "[press@yourdomain.com]", href: "#" },
+    link: { label: "Email press", href: "mailto:press@example.com" },
     icon: <Newspaper className="size-[18px]" strokeWidth={1.8} />,
   },
   {
@@ -57,7 +57,7 @@ export default function ContactPage() {
             </h1>
             <p className={cn(ledeClass, "max-w-[460px]")}>
               Questions about sizing, an order or Core for your team? We
-              usually reply within [one business day].
+              usually reply within one business day.
             </p>
             <ul className="mt-4 flex flex-col border-t border-[#26262a]">
               {channels.map((c) => (

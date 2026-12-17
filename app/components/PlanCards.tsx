@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { ButtonLink, CheckList, bodyClass, cardClass, cn } from "./ui";
+import SpotlightCard from "./SpotlightCard";
+import { ButtonLink, CheckList, bodyClass, cn } from "./ui";
 
 export const coreFeatures = [
   "Real-time cognitive tracking",
@@ -53,13 +54,9 @@ export function PlanCard({
   priceMinHeight?: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        cardClass,
-        "flex h-full flex-col gap-7 rounded-3xl p-8",
-        featured &&
-          "border-[rgba(59,154,255,0.38)] bg-[linear-gradient(180deg,#0f1724_0%,#0f0f11_55%)] shadow-[inset_0_1px_0_rgba(143,196,255,0.12),0_30px_60px_-30px_rgba(1,113,229,0.45)]",
-      )}
+    <SpotlightCard
+      accent={featured}
+      className="flex h-full flex-col gap-7 rounded-3xl p-8"
     >
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
@@ -80,7 +77,7 @@ export function PlanCard({
         {cta.label}
       </ButtonLink>
       <CheckList items={features} />
-    </div>
+    </SpotlightCard>
   );
 }
 

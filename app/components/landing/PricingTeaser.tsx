@@ -25,12 +25,12 @@ export default function PricingTeaser() {
             <PlanCard
               name="Core"
               description="The ring, the charging dock and every core feature. Yours to keep."
-              price={<Price amount="$[XXX]" suffix="one-time" />}
+              price={<Price amount="$299" suffix="one-time" />}
               cta={{ label: "Claim your Core", href: "/preorder" }}
-              features={[...coreFeatures, "Free sizing kit and [2]-year warranty"]}
+              features={[...coreFeatures, "Free sizing kit and 2-year warranty"]}
             />
           </Reveal>
-          <Reveal delay={0.1} className="h-full">
+          <Reveal delay={0.06} className="h-full">
             <PlanCard
               featured
               name="Core + Pro"
@@ -38,8 +38,8 @@ export default function PricingTeaser() {
               description="Everything in Core, plus an AI coach that plans your deep work and recovery."
               price={
                 <Price
-                  amount="$[XXX]"
-                  suffix="+ $[XX]/mo after [3] free months"
+                  amount="$299"
+                  suffix="+ $8/mo after 3 free months"
                   suffixClass="text-[#9a9aa0]"
                 />
               }

@@ -20,7 +20,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className={cn(cardClass, "flex min-w-0 flex-[1_1_460px] flex-col gap-5 rounded-3xl bg-[rgba(15,15,17,0.92)] p-7 md:p-9")}
+      className={cn(cardClass, "flex min-w-0 flex-[1_1_460px] flex-col gap-5 rounded-3xl p-7 md:p-9")}
     >
       <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-white">
         Send us a message
@@ -28,8 +28,8 @@ export default function ContactForm() {
 
       {sent ? (
         <p role="status" className="rounded-[11px] border border-[#1d3550] bg-[#0f1724] px-4 py-4 text-[15px] leading-relaxed text-[#cfe6ff]">
-          Thanks, your message is in. We usually reply within [one business
-          day].
+          Thanks, your message is in. We usually reply within one business
+          day.
         </p>
       ) : (
         <>

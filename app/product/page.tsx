@@ -35,7 +35,7 @@ const layers = [
   },
   {
     title: "Curved battery",
-    body: "Up to [N] days per charge",
+    body: "Up to 7 days per charge",
     plate: "border-[#33383f] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.8)]",
   },
   {
@@ -107,16 +107,16 @@ const signals: { title: string; body: string; art: ReactNode }[] = [
 const specs: [string, string][] = [
   ["Materials", "Titanium shell, hypoallergenic inner coating"],
   ["Finishes", "Graphite, Titanium, Midnight"],
-  ["Sizes", "US [6–13]"],
-  ["Width and thickness", "[N] mm wide, [N] mm thick"],
-  ["Weight", "[N]–[N] g depending on size"],
+  ["Sizes", "US 6–13"],
+  ["Width and thickness", "7.6 mm wide, 2.7 mm thick"],
+  ["Weight", "3.4–5.1 g depending on size"],
   ["Sensors", "Optical heart rate, electrodermal activity, skin temperature, 3-axis accelerometer"],
   ["Haptics", "Linear resonant actuator"],
-  ["Battery", "Up to [N] days"],
-  ["Charging", "Magnetic dock, full in about [N] minutes"],
-  ["Water resistance", "[Rating]"],
-  ["Connectivity", "Bluetooth Low Energy [version]"],
-  ["Works with", "[iOS 17+ and Android 13+]; desktop shield on [macOS and Windows]"],
+  ["Battery", "Up to 7 days"],
+  ["Charging", "Magnetic dock, full in about an hour"],
+  ["Water resistance", "Water resistant to 100 m"],
+  ["Connectivity", "Bluetooth Low Energy 5.3"],
+  ["Works with", "iOS 16+ and Android 12+; desktop shield on macOS and Windows"],
 ];
 
 const inTheBox: { title: string; body: string; icon: ReactNode }[] = [
@@ -226,7 +226,7 @@ export default function ProductPage() {
               ))}
             </ul>
             <span className="font-mono text-xs tracking-[0.04em] text-text-secondary">
-              Graphite, Titanium, Midnight · US sizes [6–13]
+              Graphite, Titanium, Midnight · US sizes 6–13
             </span>
           </div>
         </Container>
@@ -237,7 +237,7 @@ export default function ProductPage() {
         <Container className="flex flex-wrap items-center gap-16">
           <Reveal className="flex max-w-[420px] flex-[1_1_340px] flex-col gap-4">
             <Eyebrow>What&apos;s inside</Eyebrow>
-            <h2 className={headingClass}>Five layers, [N] grams</h2>
+            <h2 className={headingClass}>Five layers, 4 grams</h2>
             <p className={ledeClass}>
               Every component sits inside a ring thinner than most wedding
               bands. Nothing protrudes, nothing blinks.

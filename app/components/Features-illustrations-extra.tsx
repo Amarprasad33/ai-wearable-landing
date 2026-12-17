@@ -1,6 +1,6 @@
 "use client";
 
-import { SVGProps, useEffect, useState } from "react";
+import { CSSProperties, SVGProps, useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 /*
@@ -157,31 +157,17 @@ export const CoreShield = (props: SVGProps<SVGSVGElement>) => {
 
       {/* Incoming notifications */}
       {LANES.map((lane, i) => (
-        <motion.g
+        // CSS keyframes (.notif-card in globals.css): off the main thread,
+        // no per-frame blur. Timing matches CYCLE / DISSOLVE_AT above.
+        <g
           key={lane.top}
-          initial={reduce ? false : { opacity: 0, x: -24 }}
-          animate={
-            reduce
-              ? undefined
-              : {
-                  x: [-24, 0, lane.reach * 0.67, lane.reach, lane.reach],
-                  opacity: [0, 1, 1, 0, 0],
-                  filter: [
-                    "blur(0px)",
-                    "blur(0px)",
-                    "blur(0px)",
-                    "blur(3px)",
-                    "blur(3px)",
-                  ],
-                }
+          className="notif-card"
+          style={
+            {
+              "--reach": `${lane.reach}px`,
+              animationDelay: `${i * STAGGER}s`,
+            } as CSSProperties
           }
-          transition={{
-            duration: CYCLE,
-            times: [0, 0.1, 0.5, DISSOLVE_AT, 1],
-            ease: "easeInOut",
-            repeat: Infinity,
-            delay: i * STAGGER,
-          }}
         >
           <rect
             x="8.5"
@@ -217,7 +203,7 @@ export const CoreShield = (props: SVGProps<SVGSVGElement>) => {
           <rect x="54" y={lane.top + 14} width={lane.w1} height="5" rx="2.5" fill="#44484B" />
           <rect x="54" y={lane.top + 25} width={lane.w2} height="4" rx="2" fill="#2B2D2E" />
           <rect x="164" y={lane.top + 14} width="16" height="4" rx="2" fill="#2B2D2E" />
-        </motion.g>
+        </g>
       ))}
 
       {/* Core node, same spinning dashed ring as CoreTracking */}

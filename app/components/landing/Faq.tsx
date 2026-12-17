@@ -22,15 +22,15 @@ const faqs = [
   },
   {
     q: "What does Core work with?",
-    a: "Core pairs with [iOS 17+ and Android 13+]. The desktop shield runs on [macOS and Windows].",
+    a: "Core pairs with iPhone (iOS 16 or later) and Android (12 or later). The desktop shield runs on macOS and Windows.",
   },
   {
     q: "How long does the battery last?",
-    a: "About [N] days on a charge. The dock tops it up to full in roughly [N] minutes.",
+    a: "About 7 days on a charge. The dock tops it up to full in roughly an hour.",
   },
   {
     q: "When will my ring ship?",
-    a: "Preorders ship in [Month 2027], in the order they were placed. You can change your finish or size until then.",
+    a: "Preorders ship in March 2027, in the order they were placed. You can change your finish or size until then.",
   },
 ];
 

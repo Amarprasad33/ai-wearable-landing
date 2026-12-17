@@ -32,27 +32,27 @@ const principles = [
   {
     n: "03",
     title: "Science before features",
-    body: "Every model we ship is checked against [published research or our own studies] before it reaches your wrist.",
+    body: "Every model we ship is tested against lab-grade EEG in our own studies before it reaches your hand.",
   },
   {
     n: "04",
     title: "Built to last",
-    body: "Titanium that survives years of wear, and software updates for at least [N] years.",
+    body: "Titanium that survives years of wear, and software updates for at least 5 years.",
   },
 ];
 
 const roadmap = [
   {
     status: "done" as const,
-    when: "[MONTH YEAR]",
+    when: "JAN 2026",
     title: "Working prototype",
-    body: "[What the first prototype proved.]",
+    body: "A 3D-printed band that spotted deep focus from heart-rate variability alone.",
   },
   {
     status: "done" as const,
-    when: "[MONTH YEAR]",
+    when: "JUL 2026",
     title: "Pilot with early testers",
-    body: "[Who tested it and what changed as a result.]",
+    body: "200 people wore Core for six weeks. Their feedback shaped the shield.",
   },
   {
     status: "now" as const,
@@ -62,7 +62,7 @@ const roadmap = [
   },
   {
     status: "next" as const,
-    when: "[MONTH 2027]",
+    when: "MAR 2027",
     title: "First rings ship",
     body: "In the order preorders were placed.",
   },

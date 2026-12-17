@@ -50,7 +50,7 @@ export default function ContactForm() {
               name="topic"
               className={cn(
                 field,
-                "h-12 appearance-none bg-[linear-gradient(45deg,transparent_50%,#9a9aa0_50%),linear-gradient(135deg,#9a9aa0_50%,transparent_50%)] bg-[position:calc(100%-20px)_21px,calc(100%-15px)_21px] bg-[size:5px_5px,5px_5px] bg-no-repeat",
+                "h-12 appearance-none bg-[linear-gradient(45deg,transparent_50%,#9a9aa0_50%),linear-gradient(135deg,#9a9aa0_50%,transparent_50%)] bg-position-[calc(100%-20px)_21px,calc(100%-15px)_21px] bg-size-[5px_5px,5px_5px] bg-no-repeat",
               )}
             >
               <option>An order or preorder</option>
@@ -62,7 +62,7 @@ export default function ContactForm() {
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="ct-msg" className={labelClass}>Message</label>
-            <textarea id="ct-msg" name="message" required placeholder="How can we help?" className={cn(field, "h-[148px] resize-y py-3 leading-normal")} />
+            <textarea id="ct-msg" name="message" required placeholder="How can we help?" className={cn(field, "h-37 resize-y py-3 leading-normal")} />
           </div>
           <div className="mt-1 flex flex-wrap items-center justify-between gap-4">
             <span className="text-[13px] text-text-secondary">

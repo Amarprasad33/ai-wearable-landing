@@ -7,10 +7,10 @@ export default function FinalCta() {
     <section className="pb-24 pt-6 md:pb-28">
       <Container>
         <Reveal>
-          <SpotlightCard className="flex flex-col items-center gap-5 overflow-hidden rounded-[28px] px-8 py-20 text-center md:py-[104px]">
+          <SpotlightCard className="flex flex-col items-center gap-5 overflow-hidden rounded-[28px] px-8 py-20 text-center md:py-26">
             <div className="dither dither-bottom" aria-hidden="true" />
             <h2 className={cn(headingClass, "relative")}>Claim your Core</h2>
-            <p className={cn(ledeClass, "relative max-w-[460px]")}>
+            <p className={cn(ledeClass, "relative max-w-115")}>
               Preorder today and be among the first to wear it when rings ship
               in March 2027.
             </p>

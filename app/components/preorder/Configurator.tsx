@@ -36,7 +36,7 @@ type Plan = "core" | "pro";
 const option =
   "flex min-h-12 items-center gap-3 rounded-xl border px-3.5 text-left text-[14.5px] font-medium transition-[border-color,background-color,box-shadow,transform] duration-150 ease-out active:scale-[0.98]";
 const optionIdle =
-  "border-white/10 bg-white/[0.03] text-foreground hover:border-white/20 hover:bg-white/[0.05]";
+  "border-white/10 bg-white/3 text-foreground hover:border-white/20 hover:bg-white/5";
 const optionOn =
   "border-accent-blue-light bg-[#0f1724] text-white shadow-[inset_0_0_0_1px_#3b9aff]";
 
@@ -83,8 +83,8 @@ export default function Configurator() {
   return (
     <div className="flex flex-wrap items-start gap-x-16 gap-y-12">
       {/* Visual */}
-      <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-4 lg:sticky lg:top-[100px]">
-        <div className="relative aspect-square w-full overflow-hidden rounded-[28px] border border-white/[0.08]">
+      <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-4 lg:sticky lg:top-25">
+        <div className="relative aspect-square w-full overflow-hidden rounded-[28px] border border-white/8">
           <Image
             src="/product-bg-gradient.png"
             alt=""
@@ -141,7 +141,7 @@ export default function Configurator() {
                   className={cn(option, on ? optionOn : optionIdle)}
                 >
                   <span
-                    className="size-[22px] flex-none rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)]"
+                    className="size-5.5 flex-none rounded-full shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)]"
                     style={{ background: f.swatch }}
                   />
                   {f.name}
@@ -209,7 +209,7 @@ export default function Configurator() {
               type="button"
               aria-pressed={!isPro}
               onClick={() => setPlan("core")}
-              className={cn(option, "flex-col items-start gap-1.5 px-[18px] py-4", !isPro ? optionOn : optionIdle)}
+              className={cn(option, "flex-col items-start gap-1.5 px-4.5 py-4", !isPro ? optionOn : optionIdle)}
             >
               <span className="text-[15px] font-semibold text-white">Core</span>
               <span className="text-[13.5px] font-normal text-[#9a9aa0]">
@@ -220,7 +220,7 @@ export default function Configurator() {
               type="button"
               aria-pressed={isPro}
               onClick={() => setPlan("pro")}
-              className={cn(option, "flex-col items-start gap-1.5 px-[18px] py-4", isPro ? optionOn : optionIdle)}
+              className={cn(option, "flex-col items-start gap-1.5 px-4.5 py-4", isPro ? optionOn : optionIdle)}
             >
               <span className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-white">
                 Core + Pro

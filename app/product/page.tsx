@@ -167,15 +167,15 @@ export default function ProductPage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden pb-28 pt-40 md:pt-[172px]">
+      <section className="relative overflow-hidden pb-28 pt-40 md:pt-43">
         <div className="dither dither-bottom" aria-hidden="true" />
         <Container className="relative flex flex-col items-center gap-7 text-center">
           <Reveal className="flex flex-col items-center gap-7">
             <Eyebrow>Core ring</Eyebrow>
-            <h1 className="max-w-[920px] text-balance text-[44px] font-semibold leading-[1.04] tracking-[-0.042em] text-white md:text-[64px]">
+            <h1 className="max-w-230 text-balance text-[44px] font-semibold leading-[1.04] tracking-[-0.042em] text-white md:text-[64px]">
               Small enough to forget. Smart enough to guard your focus.
             </h1>
-            <p className={cn(ledeClass, "max-w-[560px] text-lg")}>
+            <p className={cn(ledeClass, "max-w-140 text-lg")}>
               A titanium ring with a full sensor array, a haptic engine and an
               on-device AI model that learns how you think.
             </p>
@@ -187,8 +187,8 @@ export default function ProductPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.15} className="relative mt-8 aspect-square w-full max-w-[560px]">
-            <div className="absolute inset-0 overflow-hidden rounded-[32px] border border-white/[0.08]">
+          <Reveal delay={0.15} className="relative mt-8 aspect-square w-full max-w-140">
+            <div className="absolute inset-0 overflow-hidden rounded-4xl border border-white/8">
               <Image
                 src="/product-bg-gradient.png"
                 alt=""
@@ -213,7 +213,7 @@ export default function ProductPage() {
                 <li
                   key={f.name}
                   title={f.name}
-                  className="size-[30px] rounded-full"
+                  className="size-7.5 rounded-full"
                   style={{
                     background: f.swatch,
                     boxShadow: f.selected
@@ -235,7 +235,7 @@ export default function ProductPage() {
       {/* ANATOMY */}
       <section className="border-t border-white/5 bg-card py-24 md:py-28">
         <Container className="flex flex-wrap items-center gap-16">
-          <Reveal className="flex max-w-[420px] flex-[1_1_340px] flex-col gap-4">
+          <Reveal className="flex max-w-105 flex-[1_1_340px] flex-col gap-4">
             <Eyebrow>What&apos;s inside</Eyebrow>
             <h2 className={headingClass}>Five layers, 4 grams</h2>
             <p className={ledeClass}>
@@ -251,11 +251,11 @@ export default function ProductPage() {
               <Reveal
                 key={layer.title}
                 delay={0.06 * i}
-                className={cn("flex items-center", i > 0 && "-mt-[18px]")}
+                className={cn("flex items-center", i > 0 && "-mt-4.5")}
               >
                 <div
                   className={cn(
-                    "h-[62px] w-[200px] flex-none rounded-[50%] border-[12px] sm:h-[84px] sm:w-[280px]",
+                    "h-15.5 w-50 flex-none rounded-[50%] border-12 sm:h-21 sm:w-70",
                     layer.plate,
                   )}
                 />
@@ -330,10 +330,10 @@ export default function ProductPage() {
             <table className="w-full border-separate border-spacing-0 text-left text-[15px] leading-[1.55]">
               <thead>
                 <tr>
-                  <th scope="col" className="w-[32%] pb-[18px] pr-6 font-mono text-xs font-medium uppercase tracking-[0.1em] text-text-secondary">
+                  <th scope="col" className="w-[32%] pb-4.5 pr-6 font-mono text-xs font-medium uppercase tracking-widest text-text-secondary">
                     Spec
                   </th>
-                  <th scope="col" className="pb-[18px] font-mono text-xs font-medium uppercase tracking-[0.1em] text-text-secondary">
+                  <th scope="col" className="pb-4.5 font-mono text-xs font-medium uppercase tracking-widest text-text-secondary">
                     Detail
                   </th>
                 </tr>
@@ -346,7 +346,7 @@ export default function ProductPage() {
                       <th
                         scope="row"
                         className={cn(
-                          "py-[18px] pr-6 align-top font-medium text-white",
+                          "py-4.5 pr-6 align-top font-medium text-white",
                           !last && "border-b border-[#26262a]",
                           i === 0 && "border-t border-[#26262a]",
                         )}
@@ -355,7 +355,7 @@ export default function ProductPage() {
                       </th>
                       <td
                         className={cn(
-                          "py-[18px] align-top text-muted",
+                          "py-4.5 align-top text-muted",
                           !last && "border-b border-[#26262a]",
                           i === 0 && "border-t border-[#26262a]",
                         )}
@@ -377,11 +377,11 @@ export default function ProductPage() {
           <h2 className="text-[28px] font-semibold tracking-[-0.025em] text-white">In the box</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {inTheBox.map((item, i) => (
-              <Reveal key={item.title} delay={0.05 * i} className={cn(cardClass, "flex items-center gap-4 p-[22px]")}>
+              <Reveal key={item.title} delay={0.05 * i} className={cn(cardClass, "flex items-center gap-4 p-5.5")}>
                 <span className="flex size-12 flex-none items-center justify-center rounded-[14px] border border-[#2a2d33] bg-[#16181c]">
                   <svg
                     viewBox="0 0 24 24"
-                    className="size-[22px]"
+                    className="size-5.5"
                     fill="none"
                     stroke="#5aa9ff"
                     strokeWidth="1.6"
@@ -406,7 +406,7 @@ export default function ProductPage() {
       <section className="pb-24 md:pb-28">
         <Container>
           <Reveal className={cn(cardClass, "flex flex-wrap items-center justify-between gap-8 rounded-[28px] p-8 md:p-12")}>
-            <div className="flex max-w-[560px] flex-col gap-2.5">
+            <div className="flex max-w-140 flex-col gap-2.5">
               <h2 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.03em] text-white">
                 Not sure about your size?
               </h2>

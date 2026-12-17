@@ -20,7 +20,7 @@ export default function PricingTeaser() {
             lede="Buy the ring once and keep every core feature. Add Pro when you want an AI coach in your corner."
           />
         </Reveal>
-        <div className="grid w-full max-w-[940px] grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="grid w-full max-w-235 grid-cols-1 gap-5 md:grid-cols-2">
           <Reveal className="h-full">
             <PlanCard
               name="Core"

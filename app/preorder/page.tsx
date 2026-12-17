@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PreorderPage() {
   return (
     <>
-      <section className="pb-24 pt-32 md:pb-28 md:pt-[140px]">
+      <section className="pb-24 pt-32 md:pb-28 md:pt-35">
         <Container>
           <Configurator />
         </Container>

@@ -74,7 +74,7 @@ export default function PricingPlans() {
     <div className="flex w-full flex-col items-center gap-14">
       <Reveal
         delay={STAGGER.toggle}
-        className="inline-flex rounded-xl border border-white/[0.08] bg-white/[0.03] p-1"
+        className="inline-flex rounded-xl border border-white/8 bg-white/3 p-1"
       >
         <div role="group" aria-label="Billing period" className="flex gap-1">
           {segment("monthly", "Monthly")}

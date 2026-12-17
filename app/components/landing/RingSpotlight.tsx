@@ -74,7 +74,7 @@ export default function RingSpotlight() {
             ))}
           </Reveal>
 
-          <Reveal delay={0.1} className="relative mx-auto aspect-square w-full max-w-[420px]">
+          <Reveal delay={0.1} className="relative mx-auto aspect-square w-full max-w-105">
             <div
               aria-hidden="true"
               className="absolute -inset-[14%] rounded-full bg-[radial-gradient(circle,rgba(1,113,229,0.2),transparent_62%)]"
@@ -84,7 +84,7 @@ export default function RingSpotlight() {
               alt="Core ring, side view"
               width={420}
               height={420}
-              className="relative h-full w-full rounded-[28px] border border-white/[0.08] object-cover"
+              className="relative h-full w-full rounded-[28px] border border-white/8 object-cover"
             />
           </Reveal>
 

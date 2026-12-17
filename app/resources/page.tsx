@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const topics = ["All", "Science", "Guides", "Field notes", "Product updates"];
 
 const coverBase =
-  "surface-well relative aspect-video overflow-hidden border-b border-white/[0.06]";
+  "surface-well relative aspect-video overflow-hidden border-b border-white/6";
 
 // Hover: the art zooms inside its well; the card itself stays put (no lift
 // under the cursor, so no hover flicker at the edges).
@@ -46,9 +46,9 @@ const articles: { meta: string; title: string; body: string; cover: ReactNode }[
     body: "Pick a trigger, choose what to hold, and let Core learn the rest over your first week.",
     cover: (
       <>
-        <span className="absolute size-[200px] rounded-full border border-[rgba(59,130,246,0.14)]" />
-        <span className="absolute size-[140px] rounded-full border border-[rgba(59,130,246,0.28)]" />
-        <span className="absolute size-[84px] rounded-full border border-[rgba(59,130,246,0.5)]" />
+        <span className="absolute size-50 rounded-full border border-[rgba(59,130,246,0.14)]" />
+        <span className="absolute size-35 rounded-full border border-[rgba(59,130,246,0.28)]" />
+        <span className="absolute size-21 rounded-full border border-[rgba(59,130,246,0.5)]" />
         <span className="size-10 rounded-full border-2 border-[#3b82f6] bg-[rgba(59,130,246,0.2)] shadow-[0_0_30px_rgba(59,130,246,0.45)]" />
       </>
     ),
@@ -58,7 +58,7 @@ const articles: { meta: string; title: string; body: string; cover: ReactNode }[
     title: "Cognitive load, explained in five minutes",
     body: "What it is, why it builds up through the day, and why one more tab costs more than you think.",
     cover: (
-      <svg viewBox="0 0 340 120" preserveAspectRatio="none" className="h-[120px] w-full">
+      <svg viewBox="0 0 340 120" preserveAspectRatio="none" className="h-30 w-full">
         <path d="M0 90 C40 88 60 40 100 38 S150 96 190 80 S250 20 290 28 S330 60 340 58" fill="none" stroke="#3b9aff" strokeWidth="2" />
         <path d="M0 90 C40 88 60 40 100 38 S150 96 190 80 S250 20 290 28 S330 60 340 58 V120 H0 Z" fill="#3b9aff" opacity="0.08" />
       </svg>
@@ -93,7 +93,7 @@ const articles: { meta: string; title: string; body: string; cover: ReactNode }[
         {calendarCells.map((v, i) => (
           <span
             key={i}
-            className="h-[22px] rounded-[5px]"
+            className="h-5.5 rounded-[5px]"
             style={{ background: v === 2 ? "#3b9aff" : v === 1 ? "#24476e" : "#1b1d22" }}
           />
         ))}
@@ -149,14 +149,14 @@ export default function ResourcesPage() {
   return (
     <>
       {/* HEADER */}
-      <section className="pb-14 pt-40 md:pt-[172px]">
+      <section className="pb-14 pt-40 md:pt-43">
         <Container>
           <Reveal className="flex flex-col gap-6">
             <Eyebrow>Resources</Eyebrow>
-            <h1 className="max-w-[820px] text-balance text-[42px] font-semibold leading-[1.04] tracking-[-0.042em] text-white md:text-[60px]">
+            <h1 className="max-w-205 text-balance text-[42px] font-semibold leading-[1.04] tracking-[-0.042em] text-white md:text-[60px]">
               Learn to protect your attention
             </h1>
-            <p className={cn(ledeClass, "max-w-[540px]")}>
+            <p className={cn(ledeClass, "max-w-135")}>
               Research notes, setup guides and field notes from the Core team.
             </p>
             <nav aria-label="Topics" className="mt-2 flex flex-wrap gap-2">
@@ -189,10 +189,10 @@ export default function ResourcesPage() {
               tone="neutral"
               className="flex flex-row flex-wrap overflow-hidden rounded-3xl"
             >
-              <div className="surface-well relative min-h-[340px] flex-[1_1_520px] overflow-hidden border-white/[0.06] md:border-r">
+              <div className="surface-well relative min-h-85 flex-[1_1_520px] overflow-hidden border-white/6 md:border-r">
                 <div className={coverArt}>
                 <div className="dither dither-center" aria-hidden="true" />
-                <svg viewBox="0 0 520 200" preserveAspectRatio="none" className="relative h-[200px] w-full" aria-hidden="true">
+                <svg viewBox="0 0 520 200" preserveAspectRatio="none" className="relative h-50 w-full" aria-hidden="true">
                   <path
                     d="M0 120 H120 L132 104 L142 150 L154 64 L166 170 L178 92 L190 128 L200 116 H300 L312 100 L322 146 L334 70 L346 164 L358 96 L370 124 L380 116 H520"
                     fill="none"
@@ -241,7 +241,7 @@ export default function ResourcesPage() {
                 <div className={coverBase} aria-hidden="true">
                   <div className={coverArt}>{a.cover}</div>
                 </div>
-                <div className="flex flex-col gap-2.5 px-6 pb-[26px] pt-[22px]">
+                <div className="flex flex-col gap-2.5 px-6 pb-6.5 pt-5.5">
                   <span className="font-mono text-[11.5px] uppercase tracking-[0.08em] text-text-secondary">
                     {a.meta}
                   </span>
@@ -272,7 +272,7 @@ export default function ResourcesPage() {
                 <SpotlightCard
                   href="#"
                   tone="neutral"
-                  className="flex h-full items-center gap-4 rounded-[20px] p-[22px]"
+                  className="flex h-full items-center gap-4 rounded-[20px] p-5.5"
                 >
                   <span className="flex size-11 flex-none items-center justify-center rounded-xl border border-[#1368c0] bg-[#0c2845] text-[#8fc4ff] transition-colors duration-200 group-hover/spot:border-[#3b8de6] group-hover/spot:bg-[#0f3360]" aria-hidden="true">
                     {h.icon}
@@ -298,7 +298,7 @@ export default function ResourcesPage() {
             )}
           >
             <div className="dither dither-edge-right" aria-hidden="true" />
-            <div className="relative flex max-w-[520px] flex-[1_1_380px] flex-col gap-3">
+            <div className="relative flex max-w-130 flex-[1_1_380px] flex-col gap-3">
               <Eyebrow>The Flow Letter</Eyebrow>
               <h2 className="text-balance text-[34px] font-semibold leading-[1.15] tracking-[-0.03em] text-white">
                 One email a month on focus and recovery
@@ -311,7 +311,7 @@ export default function ResourcesPage() {
             <NewsletterForm
               label="Work email"
               size="lg"
-              className="relative max-w-[440px] flex-[1_1_360px]"
+              className="relative max-w-110 flex-[1_1_360px]"
             />
           </Reveal>
         </Container>

@@ -17,8 +17,8 @@ export default function FeatureCardsExtra() {
         transition={{ duration: 0.3, delay: 0.2 }}
         className="bg-[#0f0f11] rounded-2xl p-8 flex flex-col justify-end md:col-span-2"
       >
-        <CoreShield className="w-full max-w-[460px] h-auto mb-9 mx-auto" />
-        <h3 className="text-lg font-semibold text-white mb-3 text-center max-w-[290px] mx-auto">
+        <CoreShield className="w-full max-w-115 h-auto mb-9 mx-auto" />
+        <h3 className="text-lg font-semibold text-white mb-3 text-center max-w-72.5 mx-auto">
           A shield across every device you work on
         </h3>
         <p className="text-sm text-zinc-400 leading-relaxed text-center max-w-sm mx-auto">
@@ -34,7 +34,7 @@ export default function FeatureCardsExtra() {
         transition={{ duration: 0.3, delay: 0.4 }}
         className="bg-[#0f0f11] rounded-2xl p-8 flex flex-col justify-end"
       >
-        <CorePrivacy className="w-full max-w-[260px] h-auto mb-9 mx-auto" />
+        <CorePrivacy className="w-full max-w-65 h-auto mb-9 mx-auto" />
         <h3 className="text-lg font-semibold text-white mb-3 text-center">
           Your mind stays yours, processed on-device
         </h3>

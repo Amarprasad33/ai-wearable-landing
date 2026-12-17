@@ -22,32 +22,32 @@ const channels: {
     title: "Support",
     body: "Orders, sizing and anything not working",
     link: { label: "Email support", href: "mailto:support@example.com" },
-    icon: <Headphones className="size-[18px]" strokeWidth={1.8} />,
+    icon: <Headphones className="size-4.5" strokeWidth={1.8} />,
   },
   {
     title: "Sales and teams",
     body: "Core for 10 or more people",
     link: { label: "Email sales", href: "mailto:sales@example.com" },
-    icon: <Users className="size-[18px]" strokeWidth={1.8} />,
+    icon: <Users className="size-4.5" strokeWidth={1.8} />,
   },
   {
     title: "Press",
     body: "Interviews, review units and brand assets",
     link: { label: "Email press", href: "mailto:press@example.com" },
-    icon: <Newspaper className="size-[18px]" strokeWidth={1.8} />,
+    icon: <Newspaper className="size-4.5" strokeWidth={1.8} />,
   },
   {
     title: "Community",
     body: "Swap focus setups with other members",
     link: { label: "Join the Discord", href: "https://discord.com", external: true },
-    icon: <MessageCircle className="size-[18px]" strokeWidth={1.8} />,
+    icon: <MessageCircle className="size-4.5" strokeWidth={1.8} />,
   },
 ];
 
 export default function ContactPage() {
   return (
     <>
-      <section className="relative overflow-hidden pb-24 pt-40 md:pb-28 md:pt-[172px]">
+      <section className="relative overflow-hidden pb-24 pt-40 md:pb-28 md:pt-43">
         <div className="dither dither-left" aria-hidden="true" />
         <Container className="relative flex flex-wrap items-start gap-x-20 gap-y-14">
           <Reveal className="flex flex-[1_1_420px] flex-col gap-6">
@@ -55,13 +55,13 @@ export default function ContactPage() {
             <h1 className="text-[44px] font-semibold leading-[1.04] tracking-[-0.042em] text-white md:text-[60px]">
               Talk to a human
             </h1>
-            <p className={cn(ledeClass, "max-w-[460px]")}>
+            <p className={cn(ledeClass, "max-w-115")}>
               Questions about sizing, an order or Core for your team? We
               usually reply within one business day.
             </p>
             <ul className="mt-4 flex flex-col border-t border-[#26262a]">
               {channels.map((c) => (
-                <li key={c.title} className="flex items-start gap-4 border-b border-[#26262a] py-[22px]">
+                <li key={c.title} className="flex items-start gap-4 border-b border-[#26262a] py-5.5">
                   <span className="flex size-10 flex-none items-center justify-center rounded-[11px] border border-[#1368c0] bg-[#0c2845] text-[#8fc4ff]" aria-hidden="true">
                     {c.icon}
                   </span>

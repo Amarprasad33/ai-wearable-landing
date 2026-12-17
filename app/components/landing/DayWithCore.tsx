@@ -57,7 +57,7 @@ export default function DayWithCore() {
                 <div className="flex items-center gap-2.5">
                   <span
                     className={cn(
-                      "size-[9px] flex-none rounded-full",
+                      "size-2.25 flex-none rounded-full",
                       m.live
                         ? "bg-accent-blue-light shadow-[0_0_10px_#3b9aff]"
                         : "border-2 border-accent-blue-light",
@@ -69,7 +69,7 @@ export default function DayWithCore() {
                 <div
                   className={cn(
                     cardClass,
-                    "flex flex-1 flex-col gap-2 rounded-2xl p-[18px]",
+                    "flex flex-1 flex-col gap-2 rounded-2xl p-4.5",
                     m.live && "border-[rgba(59,154,255,0.28)]",
                   )}
                 >

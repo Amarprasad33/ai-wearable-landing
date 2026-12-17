@@ -16,7 +16,7 @@ export default function FeatureSection() {
       id="features"
     >
       <div className="max-w-6xl mx-auto px-6">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.1em] text-link text-center mb-4">
+        <p className="font-mono text-xs font-medium uppercase tracking-widest text-link text-center mb-4">
           Features
         </p>
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-center text-white mb-4 tracking-tight">
@@ -36,7 +36,7 @@ export default function FeatureSection() {
             transition={{ duration: 0.3, delay: 0.2 }}
             className="bg-[#0f0f11] rounded-2xl p-8 flex flex-col justify-end"
           >
-            <CoreTracking className="w-full max-w-[270px] h-auto mb-9 mx-auto" />
+            <CoreTracking className="w-full max-w-67.5 h-auto mb-9 mx-auto" />
             <h3 className="text-lg font-semibold text-white mb-3 mt-3 text-center">
               Core tracks your cognitive capacity in real time
             </h3>
@@ -53,7 +53,7 @@ export default function FeatureSection() {
             transition={{ duration: 0.3, delay: 0.4 }}
             className="bg-[#0f0f11] rounded-2xl p-8 flex flex-col justify-end"
           >
-            <div className="w-full max-w-[290px] aspect-square mb-9 mx-auto relative flex items-center justify-center overflow-hidden rounded-xl ">
+            <div className="w-full max-w-72.5 aspect-square mb-9 mx-auto relative flex items-center justify-center overflow-hidden rounded-xl ">
               <motion.div
                 animate={{
                   scale: [1, 1.1, 1],
@@ -123,7 +123,7 @@ export default function FeatureSection() {
             transition={{ duration: 0.3, delay: 0.6 }}
             className="bg-[#0f0f11] rounded-2xl p-8 flex flex-col justify-end"
           >
-            <CoreRecovery className="w-full max-w-[292px] h-auto mb-9 mx-auto" />
+            <CoreRecovery className="w-full max-w-73 h-auto mb-9 mx-auto" />
             <h3 className="text-lg font-semibold text-white mb-3 text-center">
               Report on neural recovery insights to get more done
             </h3>

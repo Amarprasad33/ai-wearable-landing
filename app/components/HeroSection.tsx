@@ -46,7 +46,7 @@ function LiveDot() {
 export default function HeroSection() {
 
   return (
-    <section className="relative flex w-full justify-center overflow-hidden pb-28 pt-40 lg:pb-[120px] lg:pt-[172px]">
+    <section className="relative flex w-full justify-center overflow-hidden pb-28 pt-40 lg:pb-30 lg:pt-43">
       {/* <MeshGradient
         className="absolute inset-0 z-0 pointer-events-none w-full h-full"
         colors={["#9bb2e4", "#0d0d0d", "#2a4f7e", "#08050a"]}
@@ -71,14 +71,14 @@ export default function HeroSection() {
         offsetX={0.4}
       />
 
-      <div className="relative z-[5] mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-14 px-6">
+      <div className="relative z-5 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-14 px-6">
         {/* Left Content */}
-        <div className="flex max-w-[600px] flex-[1_1_520px] flex-col items-start gap-7">
+        <div className="flex max-w-150 flex-[1_1_520px] flex-col items-start gap-7">
           {/* Badge */}
           <motion.div
             {...enter}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="inline-flex h-8 items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] pl-3 pr-3.5 backdrop-blur-sm"
+            className="inline-flex h-8 items-center gap-2.5 rounded-full border border-white/10 bg-white/4 pl-3 pr-3.5 backdrop-blur-sm"
           >
             <LiveDot />
             <span className="text-[13px] font-medium text-zinc-300">
@@ -103,7 +103,7 @@ export default function HeroSection() {
           <motion.p
             {...enter}
             transition={{ duration: 0.3, delay: 0.4 }}
-            className="max-w-[480px] text-lg leading-relaxed text-muted"
+            className="max-w-120 text-lg leading-relaxed text-muted"
           >
             The world&apos;s first AI wearable built to protect your attention.
             Core shields your flow state so you can do in hours what takes
@@ -125,20 +125,20 @@ export default function HeroSection() {
           <motion.div
             {...enter}
             transition={{ duration: 0.3, delay: 0.7 }}
-            className="flex flex-wrap items-center gap-x-[18px] gap-y-2 font-mono text-xs tracking-[0.02em] text-text-secondary"
+            className="flex flex-wrap items-center gap-x-4.5 gap-y-2 font-mono text-xs tracking-[0.02em] text-text-secondary"
           >
             <span>Ships March 2027</span>
-            <span aria-hidden="true" className="size-[3px] rounded-full bg-[#48484e]" />
+            <span aria-hidden="true" className="size-0.75 rounded-full bg-[#48484e]" />
             <span>Free sizing kit</span>
-            <span aria-hidden="true" className="size-[3px] rounded-full bg-[#48484e]" />
+            <span aria-hidden="true" className="size-0.75 rounded-full bg-[#48484e]" />
             <span>30-day returns</span>
           </motion.div>
         </div>
 
         {/* Right Content - Product Image Card */}
-        <div className="flex min-w-0 max-w-[480px] flex-[1_1_400px] justify-center">
+        <div className="flex min-w-0 max-w-120 flex-[1_1_400px] justify-center">
           <div className="relative aspect-square w-full">
-            <div className="absolute inset-0 overflow-hidden rounded-[28px] border border-white/[0.08]">
+            <div className="absolute inset-0 overflow-hidden rounded-[28px] border border-white/8">
               <Image
                 src="/product-bg-gradient.png"
                 alt=""
@@ -159,7 +159,7 @@ export default function HeroSection() {
             />
 
             {/* Floating status chips: CSS float on their own layer (see .float-chip) */}
-            <div className="float-chip absolute left-2 top-[12%] flex items-center gap-3 rounded-[14px] border border-white/[0.09] bg-[rgba(16,16,18,0.94)] py-3 pl-3.5 pr-4 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.85)] sm:-left-7">
+            <div className="float-chip absolute left-2 top-[12%] flex items-center gap-3 rounded-[14px] border border-white/9 bg-[rgba(16,16,18,0.94)] py-3 pl-3.5 pr-4 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.85)] sm:-left-7">
               <LiveDot />
               <span className="flex flex-col gap-0.5">
                 <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#9a9aa0]">
@@ -171,9 +171,9 @@ export default function HeroSection() {
               </span>
             </div>
 
-            <div className="float-chip absolute bottom-[10%] right-2 flex items-center gap-3 rounded-[14px] border border-white/[0.09] bg-[rgba(16,16,18,0.94)] py-3 pl-3 pr-4 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.85)] [animation-delay:-3s] sm:-right-6">
-              <span className="flex size-[34px] flex-none items-center justify-center rounded-[10px] border border-[#1368c0] bg-[#0c2845]">
-                <Shield className="size-[18px] text-link" strokeWidth={1.8} />
+            <div className="float-chip absolute bottom-[10%] right-2 flex items-center gap-3 rounded-[14px] border border-white/9 bg-[rgba(16,16,18,0.94)] py-3 pl-3 pr-4 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.85)] [animation-delay:-3s] sm:-right-6">
+              <span className="flex size-8.5 flex-none items-center justify-center rounded-[10px] border border-[#1368c0] bg-[#0c2845]">
+                <Shield className="size-4.5 text-link" strokeWidth={1.8} />
               </span>
               <span className="flex flex-col">
                 <span className="text-sm font-medium text-white">Shield on</span>

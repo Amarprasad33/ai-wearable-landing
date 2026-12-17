@@ -65,7 +65,7 @@ export function PlanCard({
         </div>
         <p className={bodyClass}>{description}</p>
       </div>
-      <div className={cn("flex flex-col gap-1", priceMinHeight && "min-h-[84px]")}>
+      <div className={cn("flex flex-col gap-1", priceMinHeight && "min-h-21")}>
         {price}
         {priceNote}
       </div>

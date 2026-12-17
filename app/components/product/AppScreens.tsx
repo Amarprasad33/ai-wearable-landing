@@ -13,10 +13,10 @@ function Phone({
   children: ReactNode;
 }) {
   return (
-    <figure className="flex flex-col items-center gap-[18px]">
+    <figure className="flex flex-col items-center gap-4.5">
       <div
         className={cn(
-          "h-[548px] w-[264px] flex-none rounded-[42px] border bg-[#1b1b1e] p-2 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]",
+          "h-137 w-66 flex-none rounded-[42px] border bg-[#1b1b1e] p-2 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.9)]",
           highlighted ? "border-[rgba(59,154,255,0.3)]" : "border-[#2c2c31]",
         )}
       >
@@ -153,7 +153,7 @@ export default function AppScreens() {
           <span className="text-[12.5px] text-[#9a9aa0]">deep work, up 2 h on last week</span>
         </div>
         <div className={cn(panel, "flex flex-col gap-2.5 p-4")}>
-          <div className="flex h-[110px] items-end justify-between gap-2" aria-hidden="true">
+          <div className="flex h-27.5 items-end justify-between gap-2" aria-hidden="true">
             {[
               [55, "#24476e"],
               [92, "#3b9aff"],

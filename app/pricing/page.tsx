@@ -67,7 +67,7 @@ const guarantees: { title: string; body: string; icon: ReactNode }[] = [
     title: "Free sizing kit",
     body: "Find your fit before your ring ships.",
     icon: (
-      <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="size-5.5" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
         <circle cx="12" cy="12" r="8" />
         <circle cx="12" cy="12" r="5" />
       </svg>
@@ -76,12 +76,12 @@ const guarantees: { title: string; body: string; icon: ReactNode }[] = [
   {
     title: "30-day returns",
     body: "Not for you? Send it back for a full refund.",
-    icon: <RotateCcw className="size-[22px]" strokeWidth={1.7} aria-hidden="true" />,
+    icon: <RotateCcw className="size-5.5" strokeWidth={1.7} aria-hidden="true" />,
   },
   {
     title: "2-year warranty",
     body: "Covers the ring, the dock and the battery.",
-    icon: <Shield className="size-[22px]" strokeWidth={1.7} aria-hidden="true" />,
+    icon: <Shield className="size-5.5" strokeWidth={1.7} aria-hidden="true" />,
   },
 ];
 
@@ -114,7 +114,7 @@ function CellContent({ value }: { value: Cell }) {
 function CompareTable({ group }: { group: Group }) {
   const cell = "border-b border-[#222226] px-4 py-4 align-middle";
   return (
-    <table className="w-full min-w-[640px] border-separate border-spacing-0 text-left text-[15px] leading-normal">
+    <table className="w-full min-w-160 border-separate border-spacing-0 text-left text-[15px] leading-normal">
       <thead>
         <tr>
           <th scope="col" className="w-[46%] border-b border-[#2e2e33] pb-3.5 pr-4 text-[15px] font-semibold text-white">
@@ -161,14 +161,14 @@ export default function PricingPage() {
   return (
     <>
       {/* HEADER + PLANS */}
-      <section className="pb-24 pt-40 md:pb-28 md:pt-[172px]">
+      <section className="pb-24 pt-40 md:pb-28 md:pt-43">
         <Container className="flex flex-col items-center gap-10">
-          <Reveal className="flex max-w-[720px] flex-col items-center gap-5 text-center">
+          <Reveal className="flex max-w-180 flex-col items-center gap-5 text-center">
             <Eyebrow>Pricing</Eyebrow>
             <h1 className="text-balance text-[42px] font-semibold leading-[1.04] tracking-[-0.042em] text-white md:text-[60px]">
               Own the ring. Choose your depth.
             </h1>
-            <p className={cn(ledeClass, "max-w-[540px]")}>
+            <p className={cn(ledeClass, "max-w-135")}>
               Every Core works on its own, no subscription required. Add Pro
               when you want an AI coach in your corner.
             </p>
@@ -178,7 +178,7 @@ export default function PricingPage() {
 
           <Reveal
             delay={0.15}
-            className="mt-4 grid w-full grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-white/[0.08] bg-white/[0.07] md:grid-cols-3"
+            className="mt-4 grid w-full grid-cols-1 gap-px overflow-hidden rounded-[20px] border border-white/8 bg-white/[0.07] md:grid-cols-3"
           >
             {guarantees.map((g) => (
               <div key={g.title} className="flex items-start gap-3.5 bg-[#18181a] p-6">
@@ -237,7 +237,7 @@ export default function PricingPage() {
       <section className="pb-24 md:pb-28">
         <Container>
           <Reveal className={cn(cardClass, "flex flex-wrap items-center justify-between gap-8 rounded-[28px] p-8 md:p-12")}>
-            <div className="flex max-w-[560px] flex-col gap-2.5">
+            <div className="flex max-w-140 flex-col gap-2.5">
               <h2 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.03em] text-white">
                 Ready when you are
               </h2>

@@ -29,7 +29,7 @@ export function Eyebrow({
   return (
     <span
       className={cn(
-        "font-mono text-xs font-medium uppercase tracking-[0.1em] text-link",
+        "font-mono text-xs font-medium uppercase tracking-widest text-link",
         className,
       )}
     >
@@ -49,14 +49,14 @@ export const bodyClass = "text-[15px] leading-relaxed text-muted text-pretty";
 export const cardClass = "surface rounded-[20px]";
 
 const buttonBase =
-  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-[18px] text-[15px] font-medium transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue-light";
+  "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] px-4.5 text-[15px] font-medium transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue-light";
 
 export const buttonVariants = {
   primary:
     "text-white bg-[linear-gradient(180deg,#0171E5,#0160C8)] shadow-[inset_0_1px_0_rgba(236,244,254,0.35),0_8px_24px_-10px_rgba(1,113,229,0.8)] hover:shadow-[inset_0_1px_0_rgba(236,244,254,0.45),0_10px_30px_-8px_rgba(1,113,229,0.95)]",
   // Translucent so it reads one step above whatever it sits on (page or card).
   ghost:
-    "text-foreground bg-white/[0.045] border border-white/10 hover:text-white hover:bg-white/[0.08] hover:border-white/[0.16]",
+    "text-foreground bg-white/4.5 border border-white/10 hover:text-white hover:bg-white/8 hover:border-white/16",
 } as const;
 
 type ButtonLinkProps = ComponentProps<typeof Link> & {
@@ -127,7 +127,7 @@ export function CheckIcon({
   return (
     <svg
       viewBox="0 0 24 24"
-      className={cn("size-[18px] flex-none text-accent-blue-light", className)}
+      className={cn("size-4.5 flex-none text-accent-blue-light", className)}
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
@@ -176,7 +176,7 @@ export function SectionHeader({
     return (
       <div
         className={cn(
-          "mx-auto flex max-w-[680px] flex-col items-center gap-4 text-center",
+          "mx-auto flex max-w-170 flex-col items-center gap-4 text-center",
           className,
         )}
       >
@@ -188,7 +188,7 @@ export function SectionHeader({
   }
   if (align === "left") {
     return (
-      <div className={cn("flex max-w-[640px] flex-col gap-4", className)}>
+      <div className={cn("flex max-w-160 flex-col gap-4", className)}>
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2 className={headingClass}>{title}</h2>
         {lede ? <p className={ledeClass}>{lede}</p> : null}
@@ -202,11 +202,11 @@ export function SectionHeader({
         className,
       )}
     >
-      <div className="flex max-w-[640px] flex-col gap-4">
+      <div className="flex max-w-160 flex-col gap-4">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2 className={headingClass}>{title}</h2>
       </div>
-      {lede ? <p className={cn(ledeClass, "max-w-[400px]")}>{lede}</p> : null}
+      {lede ? <p className={cn(ledeClass, "max-w-100")}>{lede}</p> : null}
     </div>
   );
 }

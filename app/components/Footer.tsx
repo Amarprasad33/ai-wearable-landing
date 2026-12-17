@@ -47,13 +47,13 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-16 px-6 pb-8 pt-20">
         <div className="flex flex-wrap justify-between gap-14">
           {/* Left: Logo, description, newsletter */}
-          <div className="flex max-w-[360px] flex-[1_1_300px] flex-col gap-5">
+          <div className="flex max-w-90 flex-[1_1_300px] flex-col gap-5">
             <Link
               href="/"
               className="flex items-center gap-3 text-white"
               aria-label="Core home"
             >
-              <CoreLogo className="size-[30px]" />
+              <CoreLogo className="size-7.5" />
               <span className="text-xl font-semibold tracking-[-0.02em]">
                 Core
               </span>

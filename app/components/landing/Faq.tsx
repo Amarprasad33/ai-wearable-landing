@@ -66,7 +66,7 @@ export default function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex min-h-11 w-full items-center justify-between gap-4 py-[22px] text-left text-[17px] font-medium text-white transition-colors hover:text-[#cfe6ff]"
+                    className="flex min-h-11 w-full items-center justify-between gap-4 py-5.5 text-left text-[17px] font-medium text-white transition-colors hover:text-[#cfe6ff]"
                   >
                     <span>{item.q}</span>
                     <Plus
